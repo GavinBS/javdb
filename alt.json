@@ -1,18 +1,36 @@
 {
-	"name": "JavDB Releases",
-	"identifier": "com.github.gavinbs.javdb",
-	"apps": [{
-		"name": "JavDB",
-		"bundleIdentifier": "com.example.astarte-prod3",
-		"developerName": "javdb",
-		"subtitle": "Online Information source for adult movies.",
-		"version": "1.9.29",
-		"versionDate": "2025-01-19",
-		"versionDescription": "• 修正播放器倍速播放面板滑動引發的音量調節問題(無播放需求可不更新)",
-		"downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.29/jdb_official_v1.9.29.ipa",
-		"localizedDescription": "JavDB, the most comprehensive online database of adult videos, and you can search and view all of adult videos in Japan with Censored, Uncensored, Western, Anime and FC2.",
-		"iconURL": "https://raw.githubusercontent.com/GavinBS/javdb/main/assets/javdb-icon.png",
-		"tintColor": "#c026c0",
-		"size": 31175860
-	}]
+  "name": "JavDB Releases",
+  "identifier": "com.github.gavinbs.javdb",
+  "apps": [
+    {
+      "name": "JavDB",
+      "bundleIdentifier": "com.javdb6.com",
+      "developerName": "javdb",
+      "subtitle": "Online Information source for adult movies.",
+      "localizedDescription": "JavDB, the most comprehensive online database of adult videos, and you can search and view all of adult videos in Japan with Censored, Uncensored, Western, Anime and FC2.",
+      "iconURL": "https://raw.githubusercontent.com/GavinBS/javdb/main/assets/javdb-icon.png",
+      "tintColor": "#c026c0",
+      "versions": [
+        {
+          "version": "1.9.46",
+          "buildVersion": "1.9.46",
+          "date": "2026-12-22T11:09:02Z",
+          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.46/jdb_official_v1.9.46.2.ipa",
+          "size": 14724142,
+          "sha256": "93c48eed69730ac4917f5ecaabcd50c40a222296cecc03495b537e7bb67eae20",
+          "minOSVersion": "15.0",
+          "localizedDescription": "1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\r\n2. 影評分享卡片支持使用原標題\r\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\r\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\r\n5. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "\"JavDB\" Request to use camera permission during app usage",
+          "NSFaceIDUsageDescription": "\"JavDB\" Request to use face id permission during app usage",
+          "NSPhotoLibraryAddUsageDescription": "\"JavDB\" Request to save images and videos to your album",
+          "NSPhotoLibraryUsageDescription": "\"JavDB\" Request to use album permission during app usage"
+        }
+      }
+    }
+  ]
 }
