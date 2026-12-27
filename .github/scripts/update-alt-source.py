@@ -64,7 +64,7 @@ def read_ipa(package, temp_dir):
             if path != main_info_path:
                 entitlements.update(bundle_entitlements(archive, path, info, temp_dir))
             privacy.update({
-                key: value
+                key: value if value.isascii() else "See the permission prompt in JavDB for details."
                 for key, value in info.items()
                 if key.endswith("UsageDescription") and isinstance(value, str)
             })
@@ -140,8 +140,10 @@ def main():
     }
     if info.get("MinimumOSVersion"):
         version["minOSVersion"] = info["MinimumOSVersion"]
-    if release.get("body"):
-        version["localizedDescription"] = release["body"].strip()
+    notes = (release.get("body") or "").strip()
+    version["localizedDescription"] = (
+        notes if notes and notes.isascii() else f"See the official release notes at {release['html_url']}"
+    )
 
     for key in ("version", "versionDate", "versionDescription", "downloadURL", "size"):
         app.pop(key, None)
