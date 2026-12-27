@@ -19,17 +19,28 @@ STANDARD_ENTITLEMENTS = {
 def bundle_entitlements(archive, info_path, info, temp_dir):
     executable = temp_dir / "app-executable"
     executable.write_bytes(archive.read(str(info_path.parent / info["CFBundleExecutable"])))
+    ldid = os.environ.get("LDID_PATH")
+    command = [ldid, "-e"] if ldid else ["codesign", "-d", "--entitlements", "-"]
     result = subprocess.run(
-        ["codesign", "-d", "--entitlements", "-", str(executable)],
+        [*command, str(executable)],
         capture_output=True,
         env={**os.environ, "LC_ALL": "C"},
     )
     if result.returncode:
         # Official releases may ship an unsigned executable for AltStore to sign.
-        if b"code object is not signed at all" in result.stderr:
+        unsigned = b"requre a signed binary" if ldid else b"code object is not signed at all"
+        if unsigned in result.stderr:
             return set()
         raise RuntimeError(result.stderr.decode(errors="replace").strip())
-    return set(plistlib.loads(result.stdout)) if result.stdout else set()
+    if not ldid:
+        return set(plistlib.loads(result.stdout)) if result.stdout else set()
+
+    # ldid prints a separate XML property list for each signed architecture.
+    closing_tag = b"</plist>"
+    slices = result.stdout.split(closing_tag)
+    if slices.pop().strip():
+        raise ValueError("Unexpected entitlement output from ldid.")
+    return set().union(*(plistlib.loads(part.strip() + closing_tag) for part in slices))
 
 
 def read_ipa(package, temp_dir):
@@ -95,6 +106,7 @@ def main():
         expected_digest
         and expected_digest == f"sha256:{current_version.get('sha256')}"
         and download_url == current_version.get("downloadURL")
+        and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
     ):
         print(f"Source already lists {asset['name']}.")
         return

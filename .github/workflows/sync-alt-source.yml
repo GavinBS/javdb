@@ -15,14 +15,23 @@ concurrency:
 jobs:
   sync:
     if: github.ref_name == github.event.repository.default_branch
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
+      - name: Install the pinned IPA entitlement reader
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 \
+            --proto '=https' --proto-redir '=https' --output "$RUNNER_TEMP/ldid" \
+            https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64
+          printf '%s  %s\n' '4b8862b2fefa2cd7fa8f88cb0310779619aeaa8c72d6aff22f019b470f2fa99a' "$RUNNER_TEMP/ldid" | sha256sum --check
+          chmod u+x "$RUNNER_TEMP/ldid"
+
       - name: Check the official iOS release
         env:
           GH_TOKEN: ${{ github.token }}
+          LDID_PATH: ${{ runner.temp }}/ldid
         run: python3 .github/scripts/update-alt-source.py
 
       - name: Publish the source
