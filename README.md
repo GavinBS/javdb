@@ -6,5 +6,5 @@
 
 - [Releases Page](https://github.com/bdvajstudio/javdb/releases)
 - [Telegram Channel](https://t.me/javdbnews)
-- [AltStore Classic source](https://raw.githubusercontent.com/GavinBS/javdb/main/alt.json)
+- [AltStore](https://raw.githubusercontent.com/bdvajstudio/javdb/main/alt.json)
 
