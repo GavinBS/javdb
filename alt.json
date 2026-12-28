@@ -14,10 +14,10 @@
         {
           "version": "1.9.47",
           "buildVersion": "1.9.47",
-          "date": "2026-12-28T06:11:40Z",
-          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.47/jdb_official_v1.9.47.5.ipa",
-          "size": 14763589,
-          "sha256": "52f61debf78e912f45c5a38ed26bc49b1dd627f6f53f7b736b0ede064789b25b",
+          "date": "2026-12-28T07:55:11Z",
+          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.47/jdb_official_v1.9.47.7.ipa",
+          "size": 14786667,
+          "sha256": "72b3c7600629d8df5aff00ea605b46a4c424057da2124a9c818545c365c4c034",
           "minOSVersion": "15.0",
           "localizedDescription": "See the official release notes at https://github.com/bdvajstudio/javdb/releases/tag/v1.9.47"
         }
